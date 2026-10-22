@@ -5,7 +5,7 @@ import { DROP_SCORE, REVIEW_SCORE, scoreContent, totalScore, URL_RE, type Signal
 
 export type GuardAction = 'send' | 'review' | 'fake-success' | 'reject'
 
-export const CONTACT_FIELDS = ['name', 'email', 'company', 'brandUrl', 'annualRevenue', 'message'] as const
+export const CONTACT_FIELDS = ['name', 'email', 'company', 'brandUrl', 'annualRevenue', 'referralSource', 'message'] as const
 export type ContactField = (typeof CONTACT_FIELDS)[number]
 export type ContactValues = Record<ContactField, string>
 export type FieldErrors = Partial<Record<ContactField, string>>
@@ -50,6 +50,7 @@ const contactSchema = z.object({
   company: z.string().trim().max(200, 'Company must be 200 characters or fewer.'),
   brandUrl: z.string().trim().max(300, 'Brand URL must be 300 characters or fewer.'),
   annualRevenue: z.string().trim().min(1, 'Please select your annual revenue.').max(50, 'Please select a valid option.'),
+  referralSource: z.string().trim().min(1, 'Please tell us how you heard about us.').max(200, 'Must be 200 characters or fewer.'),
   message: z.string().trim().min(1, 'Please enter a message.').max(5000, 'Message must be 5,000 characters or fewer.'),
 })
 

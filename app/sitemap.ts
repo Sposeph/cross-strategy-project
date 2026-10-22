@@ -1,16 +1,28 @@
 import type { MetadataRoute } from 'next'
 import { client } from '@/sanity/lib/client'
-import { blogSitemapQuery, mosaicQuery } from '@/sanity/lib/queries'
+import { blogSitemapQuery, mosaicQuery, sitemapLastModQuery } from '@/sanity/lib/queries'
 import type { MosaicItemData } from '@/sanity/types'
 import { getYouTubeId, getYouTubeThumbnail } from '@/lib/youtube'
 import { SITE_URL } from '@/lib/site'
 
 export const revalidate = 3600
 
+type LastMod = { home?: string | null; about?: string | null; blog?: string | null }
+
+// Omitted rather than faked when unknown: a lastmod that changes on every fetch teaches Google to ignore it.
+function lastModified(value?: string | null) {
+  return value ? { lastModified: new Date(value) } : {}
+}
+
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
+  const lastMod = await client.fetch<LastMod>(sitemapLastModQuery).catch((err) => {
+    console.error('sitemap: failed to fetch lastmod dates, omitting them', err)
+    return {} as LastMod
+  })
+
   const blogEntry: MetadataRoute.Sitemap[number] = {
     url: `${SITE_URL}/blog`,
-    lastModified: new Date(),
+    ...lastModified(lastMod.blog),
     changeFrequency: 'weekly',
     priority: 0.9,
   }
@@ -39,13 +51,13 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const staticPages: MetadataRoute.Sitemap = [
     {
       url: SITE_URL,
-      lastModified: new Date(),
+      ...lastModified(lastMod.home),
       changeFrequency: 'monthly',
       priority: 1.0,
     },
     {
       url: `${SITE_URL}/about`,
-      lastModified: new Date(),
+      ...lastModified(lastMod.about),
       changeFrequency: 'monthly',
       priority: 0.8,
     },
@@ -53,12 +65,13 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   ]
 
   try {
-    const posts = await client.fetch<{ slug: string; _updatedAt: string }[]>(blogSitemapQuery)
+    const posts = await client.fetch<{ slug: string; _updatedAt: string; image?: string | null }[]>(blogSitemapQuery)
     const blogPages: MetadataRoute.Sitemap = posts.map((post) => ({
       url: `${SITE_URL}/blog/${post.slug}`,
       lastModified: new Date(post._updatedAt),
       changeFrequency: 'monthly',
       priority: 0.7,
+      ...(post.image ? { images: [post.image] } : {}),
     }))
     return [...staticPages, ...blogPages]
   } catch (err) {

@@ -4,7 +4,7 @@ import { sanityFetch } from '@/sanity/lib/live'
 import { client } from '@/sanity/lib/client'
 import { urlFor } from '@/sanity/lib/image'
 import { homePageQuery, siteSettingsQuery } from '@/sanity/lib/queries'
-import { SITE_URL, DEFAULT_OG_IMAGE, metaDescription } from '@/lib/site'
+import { SITE_URL, SCHEMA_IDS, DEFAULT_OG_IMAGE, metaDescription } from '@/lib/site'
 import type { HomePageData, SiteSettingsData } from '@/sanity/types'
 import Hero from '@/components/Hero'
 import SocialProof from '@/components/SocialProof'
@@ -130,15 +130,13 @@ export default async function Home() {
     '@context': 'https://schema.org',
     '@type': 'Service',
     name: 'Retail Placement Consulting',
-    provider: {
-      '@type': 'Person',
-      name: ownerName,
-    },
+    provider: { '@id': SCHEMA_IDS.person },
     description:
       'End-to-end retail placement consulting for Amazon and DTC brands — from buyer introductions to purchase order. 240+ brands placed across Walmart, Target, Whole Foods, and 1,200+ store doors.',
     offers: {
       '@type': 'Offer',
-      url: cta.ctaPrimaryHref ?? '#contact',
+      // Schema.org needs an absolute URL; the CTA href is often a bare '#contact'.
+      url: new URL(stegaClean(cta.ctaPrimaryHref) ?? '#contact', `${SITE_URL}/`).href,
       description: cta.ctaPrimary ?? 'Book a Strategy Call',
     },
   }

@@ -41,7 +41,7 @@ export async function sendContactMessage(
     return { ok: false, error: guard.error, fieldErrors: guard.fieldErrors, values }
   }
 
-  const { name, email, company, brandUrl, annualRevenue, message } = guard.data
+  const { name, email, company, brandUrl, annualRevenue, referralSource, message } = guard.data
   const review = guard.action === 'review'
 
   if (!process.env.RESEND_API_KEY) {
@@ -71,6 +71,7 @@ export async function sendContactMessage(
       <p><strong>Company:</strong> ${company ? escapeHtml(company) : '—'}</p>
       <p><strong>Brand URL:</strong> ${brandUrl ? escapeHtml(brandUrl) : '—'}</p>
       <p><strong>Annual Revenue:</strong> ${escapeHtml(annualRevenue)}</p>
+      <p><strong>Heard About Us:</strong> ${escapeHtml(referralSource)}</p>
       <p><strong>Message:</strong></p>
       <p>${escapeHtml(message).replace(/\n/g, '<br />')}</p>
       ${review ? `

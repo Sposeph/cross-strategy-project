@@ -10,7 +10,7 @@ import BlogSearch from '@/components/blog/BlogSearch'
 import MediaMosaic from '@/components/blog/MediaMosaic'
 import JsonLd from '@/components/JsonLd'
 import AnimateIn from '@/components/AnimateIn'
-import { SITE_URL, DEFAULT_OG_IMAGE, metaDescription } from '@/lib/site'
+import { SITE_URL, SCHEMA_IDS, DEFAULT_OG_IMAGE, metaDescription } from '@/lib/site'
 import { getYouTubeId, getYouTubeThumbnail } from '@/lib/youtube'
 
 // Sanity's webhook revalidates on publish; this is the safety net if it misfires.
@@ -90,21 +90,24 @@ export default async function BlogPage() {
   const blogSchema = {
     '@context': 'https://schema.org',
     '@type': 'Blog',
+    '@id': `${SITE_URL}/blog`,
     name: `Retail Insights — ${ownerName}`,
     description:
       'Tactics, frameworks, and firsthand insights on getting consumer brands into major retail chains.',
     url: `${SITE_URL}/blog`,
-    author: {
-      '@type': 'Person',
-      name: ownerName,
-      url: SITE_URL,
-      jobTitle: settings.ownerTitle ?? 'Retail Placement Consultant',
-    },
-    publisher: {
-      '@type': 'Organization',
-      name: settings.logoText ?? settings.ownerName ?? 'CrossStrat',
-      url: SITE_URL,
-    },
+    inLanguage: 'en-US',
+    isPartOf: { '@id': SCHEMA_IDS.website },
+    author: { '@id': SCHEMA_IDS.person },
+    publisher: { '@id': SCHEMA_IDS.organization },
+  }
+
+  const breadcrumbSchema = {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Home', item: SITE_URL },
+      { '@type': 'ListItem', position: 2, name: 'Blog', item: `${SITE_URL}/blog` },
+    ],
   }
 
   const videoItems = mosaicItems
@@ -153,6 +156,7 @@ export default async function BlogPage() {
     <main>
       <JsonLd schema={blogSchema} />
       <JsonLd schema={itemListSchema} />
+      <JsonLd schema={breadcrumbSchema} />
       {videoSchema && <JsonLd schema={videoSchema} />}
 
       {/* ── Blog header ── */}

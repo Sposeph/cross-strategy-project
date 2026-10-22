@@ -11,7 +11,7 @@ import ContactForm from '@/components/ContactForm'
 import { turnstileSiteKey } from '@/lib/spam-guard'
 import JsonLd from '@/components/JsonLd'
 import AnimateIn from '@/components/AnimateIn'
-import { SITE_URL, DEFAULT_OG_IMAGE, metaDescription } from '@/lib/site'
+import { SITE_URL, SCHEMA_IDS, DEFAULT_OG_IMAGE, metaDescription } from '@/lib/site'
 
 // Sanity's webhook revalidates on publish; this is the safety net if it misfires.
 export const revalidate = 3600
@@ -81,28 +81,25 @@ export default async function AboutPage() {
     name: `About ${about.ownerName}`,
     url: `${SITE_URL}/about`,
     description: about.bio,
+    isPartOf: { '@id': SCHEMA_IDS.website },
+    // Same @id as the site-wide Person in app/layout.tsx (which carries knowsAbout etc.); this adds the bio and photo.
     mainEntity: {
       '@type': 'Person',
+      '@id': SCHEMA_IDS.person,
       name: about.ownerName,
       jobTitle: about.ownerTitle,
       description: about.bio,
-      url: SITE_URL,
       image: photoUrl ?? undefined,
-      knowsAbout: [
-        'Retail Placement Consulting',
-        'Consumer Goods',
-        'Buyer Relations',
-        'Amazon Seller Strategy',
-        'DTC Brand Development',
-        'Walmart Vendor Relations',
-        'Whole Foods Market Placement',
-        'Target Vendor Strategy',
-      ],
-      areaServed: {
-        '@type': 'Country',
-        name: 'United States',
-      },
     },
+  }
+
+  const breadcrumbSchema = {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Home', item: SITE_URL },
+      { '@type': 'ListItem', position: 2, name: `About ${about.ownerName}`, item: `${SITE_URL}/about` },
+    ],
   }
 
   const contactPageSchema = {
@@ -119,6 +116,7 @@ export default async function AboutPage() {
     <main>
       <JsonLd schema={aboutPageSchema} />
       <JsonLd schema={contactPageSchema} />
+      <JsonLd schema={breadcrumbSchema} />
 
       {/* ── Bio section ── */}
       <section

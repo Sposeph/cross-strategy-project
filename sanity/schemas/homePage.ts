@@ -701,6 +701,8 @@ export const homePage = defineType({
           of: [defineArrayMember({ type: 'string' })],
           description: 'The ranges people can pick, in order. Default: $0-$2M, $2-$5M, $5-$25M, $25-$50M, $50M+',
         }),
+        defineField({ name: 'referralSourceLabel', title: 'How You Heard — Label', type: 'string', description: 'Default: "How did you hear about us?"' }),
+        defineField({ name: 'referralSourcePlaceholder', title: 'How You Heard — Example Text', type: 'string', description: 'Default: "Google, LinkedIn, a referral, an event…"' }),
         defineField({ name: 'messageLabel', title: 'Message — Label', type: 'string', description: 'Default: "Message"' }),
         defineField({ name: 'messagePlaceholder', title: 'Message — Example Text', type: 'string', description: 'Default: "Tell us about your company and why you are interested in retail"' }),
         defineField({ name: 'submitLabel', title: 'Send Button', type: 'string', description: 'Default: "Send Message"' }),

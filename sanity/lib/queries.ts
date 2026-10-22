@@ -65,9 +65,17 @@ export const blogRelatedQuery = groq`
 export const blogSitemapQuery = groq`
   *[_type == "blogPost"] {
     "slug": slug.current,
-    _updatedAt
+    _updatedAt,
+    "image": coverImage.asset->url
   }
 `
+
+// Latest edit to the content each static page renders, for honest sitemap lastmod values.
+export const sitemapLastModQuery = groq`{
+  "home": *[_type in ["homePage", "siteSettings", "hero", "cta", "testimonial", "metric", "benefit", "feature", "howItWorksStep", "faq", "credential", "retailer", "partner"]] | order(_updatedAt desc)[0]._updatedAt,
+  "about": *[_type in ["aboutPage", "homePage", "siteSettings"]] | order(_updatedAt desc)[0]._updatedAt,
+  "blog": *[_type in ["blogPage", "blogPost", "mosaicItem"]] | order(_updatedAt desc)[0]._updatedAt
+}`
 
 export const blogFeedQuery = groq`
   *[_type == "blogPost"] | order(publishedAt desc) [0...50] {

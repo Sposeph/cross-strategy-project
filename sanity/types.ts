@@ -76,6 +76,8 @@ export interface ContactFormLabels {
   revenueLabel?: string
   revenuePlaceholder?: string
   revenueOptions?: string[]
+  referralSourceLabel?: string
+  referralSourcePlaceholder?: string
   messageLabel?: string
   messagePlaceholder?: string
   submitLabel?: string

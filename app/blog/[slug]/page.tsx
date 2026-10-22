@@ -13,7 +13,7 @@ import PortableTextRenderer from '@/components/blog/PortableTextRenderer'
 import BlogCard from '@/components/blog/BlogCard'
 import JsonLd from '@/components/JsonLd'
 import AnimateIn from '@/components/AnimateIn'
-import { SITE_URL, DEFAULT_OG_IMAGE, metaDescription } from '@/lib/site'
+import { SITE_URL, SCHEMA_IDS, DEFAULT_OG_IMAGE, metaDescription } from '@/lib/site'
 
 type Props = { params: Promise<{ slug: string }> }
 
@@ -119,17 +119,13 @@ export default async function BlogPostPage({ params }: Props) {
     url: `${SITE_URL}/blog/${slug}`,
     datePublished: post.publishedAt,
     dateModified: post._updatedAt ?? post.publishedAt,
-    author: {
-      '@type': 'Person',
-      name: ownerName,
-      url: SITE_URL,
-      jobTitle: settings.ownerTitle ?? 'Retail Placement Consultant',
-    },
-    publisher: {
-      '@type': 'Organization',
-      name: settings.logoText ?? settings.ownerName ?? 'CrossStrat',
-      url: SITE_URL,
-    },
+    inLanguage: 'en-US',
+    // name/url kept inline as well as the @id: Google's article author check reads them directly.
+    author: { '@type': 'Person', '@id': SCHEMA_IDS.person, name: ownerName, url: `${SITE_URL}/about` },
+    publisher: { '@id': SCHEMA_IDS.organization },
+    isPartOf: { '@type': 'Blog', '@id': `${SITE_URL}/blog` },
+    ...(post.categories?.length ? { articleSection: post.categories.map((c) => c.title) } : {}),
+    ...(post.tags?.length ? { keywords: post.tags.map((t) => t.title).join(', ') } : {}),
     ...(coverUrl ? { image: coverUrl } : {}),
     mainEntityOfPage: {
       '@type': 'WebPage',

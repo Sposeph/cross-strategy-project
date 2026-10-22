@@ -3,7 +3,8 @@ import type { ContactValues } from '../lib/spam-guard'
 // Corpus for `npm run test:spam`. Every `spam` sample must score >= DROP_SCORE; every `ham` sample must stay below it.
 // To teach the filter a new one: paste the submission into `spam`, run the test, and adjust lib/spam-rules.ts until it passes.
 
-type Sample = ContactValues & { note?: string }
+// referralSource is left out: scoring ignores it, and most samples predate the field.
+type Sample = Omit<ContactValues, 'referralSource'> & { note?: string }
 
 export const spam: Sample[] = [
   {

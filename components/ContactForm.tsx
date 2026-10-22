@@ -266,6 +266,27 @@ export default function ContactForm({ section, turnstileSiteKey }: ContactFormPr
 
             <div className="flex flex-col gap-2">
               <label
+                htmlFor="contact-referral-source"
+                className="font-barlow font-semibold text-brand-silver text-label tracking-wide"
+              >
+                {f?.referralSourceLabel ?? 'How did you hear about us?'} <span className="text-brand-red" aria-hidden="true">*</span>
+              </label>
+              <input
+                id="contact-referral-source"
+                name="referralSource"
+                type="text"
+                required
+                defaultValue={values?.referralSource}
+                aria-invalid={!!errors.referralSource}
+                aria-describedby={errors.referralSource ? 'contact-referral-source-error' : undefined}
+                className="bg-[#1a1a1a] border border-brand-dim-grey text-brand-alabaster font-barlow text-body px-4 py-3 placeholder:text-brand-dim-grey focus:outline-none focus:border-brand-red transition-colors duration-200"
+                placeholder={f?.referralSourcePlaceholder ?? 'Google, LinkedIn, a referral, an event…'}
+              />
+              <FieldError id="contact-referral-source-error" message={errors.referralSource} />
+            </div>
+
+            <div className="flex flex-col gap-2">
+              <label
                 htmlFor="contact-message"
                 className="font-barlow font-semibold text-brand-silver text-label tracking-wide"
               >
