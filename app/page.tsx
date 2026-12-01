@@ -173,7 +173,7 @@ export default async function Home() {
       <JsonLd schema={ctaSchema} />
       <JsonLd schema={howItWorksSchema} />
       <JsonLd schema={benefitsSchema} />
-      <Hero data={hero} credentials={credentials} />
+      <Hero data={hero} />
       <SocialProof credentials={credentials} section={socialProof} />
       <SectionDivider from="light" to="dark" />
       <Benefits benefits={benefits} section={benefitsSection} />

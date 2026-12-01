@@ -1,33 +1,12 @@
-import type { CredentialData, HeroData } from "@/sanity/types";
+import type { HeroData } from "@/sanity/types";
 import { FALLBACK_HERO } from "@/lib/fallbacks";
+import HeroShelfArt from "./HeroShelfArt";
 
 interface HeroProps {
   data: HeroData;
-  credentials: CredentialData[];
 }
 
-export default function Hero({ data, credentials }: HeroProps) {
-  const displayCredentials =
-    credentials.length > 0
-      ? credentials.slice(0, 3)
-      : [
-          {
-            _id: "c1",
-            title: "Former Retail Buyer",
-            description: "Operated inside national chain buying organizations",
-          },
-          {
-            _id: "c2",
-            title: "National Network",
-            description: "Direct buyer relationships at 50+ retail chains",
-          },
-          {
-            _id: "c3",
-            title: "End-to-End Partner",
-            description: "First pitch through first re-order",
-          },
-        ];
-
+export default function Hero({ data }: HeroProps) {
   const eyebrow = data.eyebrow ?? FALLBACK_HERO.eyebrow;
   const headline = data.headline ?? FALLBACK_HERO.headline;
   const headlineAccent = data.headlineAccent ?? FALLBACK_HERO.headlineAccent;
@@ -85,7 +64,7 @@ export default function Hero({ data, credentials }: HeroProps) {
         {/* Two-panel content grid */}
         <div className="relative z-10 grid grid-cols-1 lg:grid-cols-2 min-h-screen">
           {/* LEFT PANEL — owner-focused (light theme) */}
-          <div className="relative flex flex-col justify-center overflow-hidden px-6 lg:px-16 py-12 lg:py-20 bg-brand-alabaster lg:bg-transparent">
+          <div className="relative flex flex-col justify-center lg:justify-start overflow-hidden px-6 lg:px-16 py-12 lg:pt-[18vh] lg:pb-20 bg-brand-alabaster lg:bg-transparent">
             {/* Accent bar */}
             <div
               className="hero-sweep absolute top-0 left-0 right-0 h-1 bg-brand-red"
@@ -93,14 +72,14 @@ export default function Hero({ data, credentials }: HeroProps) {
             />
 
             {/* Sliding content wrapper */}
-            <div className="hero-slide-left flex flex-col">
+            <div className="hero-slide-left flex flex-col w-fit mx-auto">
               {/* Eyebrow */}
-              <span className="fade-up-item stagger-1 small-caps font-barlow font-bold text-brand-red tracking-widest text-label uppercase mb-3">
+              <span className="fade-up-item stagger-1 small-caps font-barlow font-bold text-brand-red tracking-widest text-label 2xl:text-body uppercase mb-3">
                 {eyebrow}
               </span>
 
               {/* Name heading */}
-              <h1 className="fade-up-item stagger-2 font-playfair text-display-sm lg:text-display-lg leading-[0.9] text-brand-jet-black mb-4">
+              <h1 className="fade-up-item stagger-2 font-playfair text-display-sm lg:text-display-lg 2xl:text-display-xl leading-[0.9] text-brand-jet-black mb-4">
                 {headline}
                 <br />
                 <em className="block italic text-brand-red mt-2">
@@ -109,7 +88,7 @@ export default function Hero({ data, credentials }: HeroProps) {
               </h1>
 
               {/* Credentials subtitle */}
-              <p className="fade-up-item stagger-3 font-barlow text-body text-brand-dim-grey mb-6">
+              <p className="fade-up-item stagger-3 font-barlow text-body 2xl:text-subheadline text-brand-dim-grey mb-6">
                 {subheadline}
               </p>
 
@@ -119,41 +98,22 @@ export default function Hero({ data, credentials }: HeroProps) {
                 aria-hidden="true"
               />
 
-              {/* Bio */}
+              {/* Bio — w-0 min-w-full: matches heading width without widening it */}
               {bioText && (
-                <p className="fade-up-item stagger-4 font-barlow text-label text-brand-dim-grey leading-relaxed max-w-sm mb-10">
+                <p className="fade-up-item stagger-4 font-barlow text-body 2xl:text-subheadline text-brand-dim-grey leading-relaxed w-0 min-w-full">
                   {bioText}
                 </p>
               )}
 
-              {/* Credential cards */}
-              <div
-                className="flex gap-4"
-                role="list"
-                aria-label="Consultant credentials"
-              >
-                {displayCredentials.map((c, i) => (
-                  <div
-                    key={c._id}
-                    role="listitem"
-                    className={`fade-up-item stagger-${i + 5} stat-card-lift flex-1 min-w-0 bg-white shadow-box p-4 lg:p-5 border border-brand-alabaster`}
-                  >
-                    <p className="font-barlow font-bold text-xs text-brand-red uppercase tracking-wide leading-tight">
-                      {c.title}
-                    </p>
-                    {c.description && (
-                      <p className="font-barlow text-xs text-brand-dim-grey mt-2 leading-tight">
-                        {c.description}
-                      </p>
-                    )}
-                  </div>
-                ))}
+              {/* Decorative shelf art — same width as heading */}
+              <div className="fade-up-item stagger-5 hidden lg:block w-0 min-w-full mt-12">
+                <HeroShelfArt />
               </div>
             </div>
           </div>
 
           {/* RIGHT PANEL — CTA (dark theme) */}
-          <div className="relative flex flex-col justify-center overflow-hidden px-6 lg:px-16 py-12 lg:py-28 bg-brand-jet-black lg:bg-transparent">
+          <div className="relative flex flex-col justify-center lg:justify-start overflow-hidden px-6 lg:px-16 py-12 lg:pt-[18vh] lg:pb-20 bg-brand-jet-black lg:bg-transparent">
             {/* Accent bar */}
             <div
               className="hero-sweep absolute top-0 left-0 right-0 h-1 bg-brand-red"
@@ -161,15 +121,15 @@ export default function Hero({ data, credentials }: HeroProps) {
             />
 
             {/* Sliding content wrapper */}
-            <div className="hero-slide-right flex flex-col max-w-md mx-auto">
+            <div className="hero-slide-right flex flex-col max-w-md 2xl:max-w-xl mx-auto">
               {/* Headline */}
-              <h2 className="fade-up-item stagger-2 font-playfair text-display-sm lg:text-display-lg leading-[0.95] text-brand-alabaster mb-5">
+              <h2 className="fade-up-item stagger-2 font-playfair text-display-sm lg:text-display-lg 2xl:text-display-xl leading-[0.95] text-brand-alabaster mb-5">
                 {rightPanelHeadline}
               </h2>
 
               {/* Subheading */}
               {rightPanelSub && (
-                <p className="fade-up-item stagger-3 font-barlow text-body text-brand-silver mb-8 leading-relaxed">
+                <p className="fade-up-item stagger-3 font-barlow text-body 2xl:text-subheadline text-brand-silver mb-8 leading-relaxed">
                   {rightPanelSub}
                 </p>
               )}
@@ -183,7 +143,7 @@ export default function Hero({ data, credentials }: HeroProps) {
                   {trustSignals.map((signal) => (
                     <li
                       key={signal.text}
-                      className="flex items-center gap-3 font-barlow text-label text-brand-silver"
+                      className="flex items-center gap-3 font-barlow text-label 2xl:text-body text-brand-silver"
                     >
                       <span className="text-brand-red font-bold leading-none">
                         ✓
@@ -197,7 +157,7 @@ export default function Hero({ data, credentials }: HeroProps) {
               {/* CTA button */}
               <a
                 href={ctaPrimaryHref}
-                className="fade-up-item stagger-5 block w-full bg-brand-red text-brand-alabaster font-barlow font-bold py-4 px-6 text-body text-center hover:opacity-90 transition-opacity duration-200 shadow-[4px_4px_0px_rgba(0,0,0,0.5)] mb-4"
+                className="fade-up-item stagger-5 block w-full bg-brand-red text-brand-alabaster font-barlow font-bold py-4 px-6 text-body 2xl:text-subheadline text-center hover:opacity-90 transition-opacity duration-200 shadow-[4px_4px_0px_rgba(0,0,0,0.5)] mb-4"
               >
                 {ctaPrimary}
               </a>
