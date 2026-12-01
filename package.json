@@ -10,30 +10,30 @@
     "test:spam": "node --no-warnings scripts/check-spam.mjs"
   },
   "dependencies": {
-    "@next/third-parties": "^16.3.4",
+    "@next/third-parties": "^16.4.6",
     "@portabletext/react": "^6.2.0",
-    "@sanity/image-url": "^2.1.1",
+    "@sanity/image-url": "^2.2.0",
     "@sanity/vision": "^5.31.2",
-    "@upstash/ratelimit": "^2.2.0",
-    "@upstash/redis": "^1.39.0",
+    "@upstash/ratelimit": "^2.2.4",
+    "@upstash/redis": "^1.41.1",
     "fuse.js": "^7.5.0",
-    "next": "^16.3.4",
+    "next": "^16.4.6",
     "next-sanity": "^12.4.5",
-    "react": "^19.2.8",
-    "react-dom": "^19.2.8",
-    "resend": "^6.26.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "resend": "^6.41.0",
     "sanity": "^5.31.2",
-    "styled-components": "^6.5.3",
-    "zod": "^4.6.5"
+    "styled-components": "^6.7.0",
+    "zod": "^4.6.7"
   },
   "devDependencies": {
-    "@tailwindcss/postcss": "^4.3.3",
+    "@tailwindcss/postcss": "^4.3.5",
     "@types/node": "^20.19.43",
-    "@types/react": "^19.2.18",
-    "@types/react-dom": "^19.2.7",
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
     "eslint": "^9.39.5",
-    "eslint-config-next": "^16.3.4",
-    "tailwindcss": "^4.3.3",
+    "eslint-config-next": "^16.4.6",
+    "tailwindcss": "^4.3.5",
     "typescript": "^5"
   }
 }
